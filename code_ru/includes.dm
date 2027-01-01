@@ -49,6 +49,7 @@
 #include "code\modules\clothing\head\WY\goons.dm"
 #include "code\modules\clothing\suits\marine_armor\breacher_armor.dm"
 #include "code\modules\clothing\suits\marine_armor\WY\goon.dm"
+#include "code\modules\cm_aliens\mantis.dm"
 #include "code\modules\cm_aliens\structures\blueprints.dm"
 #include "code\modules\cm_aliens\structures\sunken_colony.dm"
 #include "code\modules\cm_marines\equipment\kit_boxes.dm"

@@ -77,6 +77,12 @@ Contains most of the procs that are called when a mob is attacked by something
 	var/datum/effects/acid/acid_effect = locate() in effects_list
 	if(acid_effect)
 		protection = acid_effect.adjust_armor(protection, type)
+	//RUCM START
+	if(istype(def_zone, /obj/limb/chest))
+		var/obj/limb/chest/chest = def_zone
+		if(chest.mantis_breach_until > world.time)
+			protection *= 0.5
+	//RUCM END
 	return protection
 
 /mob/living/carbon/human/get_sharp_obj_blocker(obj/limb/limb)

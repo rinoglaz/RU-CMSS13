@@ -1211,6 +1211,9 @@
 			"armor_integrity" = armor_integrity,
 			"direction" = bullet.dir,
 			"armour_type" = GLOB.xeno_ranged,
+			//RUCM START
+			"projectile" = bullet,
+			//RUCM END
 			"enviro" = bullet.ammo.damage_enviro,
 		)
 		SEND_SIGNAL(src, COMSIG_XENO_PRE_CALCULATE_ARMOURED_DAMAGE_PROJECTILE, damagedata)
