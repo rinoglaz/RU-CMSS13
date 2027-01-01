@@ -100,9 +100,6 @@
 #include "tutorials.dm"
 #include "weed_tests.dm"
 #include "xeno_strains.dm"
-//RUCM START
-#include "../../../code_ru/code/modules/unit_tests/mantis.dm"
-//RUCM END
 #include "movement\collisions_can_pass_flags.dm"
 #include "movement\collisions_cardinal.dm"
 #include "movement\collisions_collision_pass_through.dm"
