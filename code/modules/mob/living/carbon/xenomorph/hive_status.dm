@@ -245,7 +245,6 @@
 
 	setup_evolution_announcements()
 	setup_pylon_limits()
-	setup_blueprint_announcements()	// RUCM Add (Feline "Ксено-чертежи")
 
 /datum/hive_status/proc/setup_evolution_announcements()
 	for(var/time in GLOB.xeno_evolve_times)
