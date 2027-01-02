@@ -16,7 +16,13 @@
 	if(stat == DEAD || world.time < next_projectile_pain)
 		return
 	next_projectile_pain = world.time + projectile_feedback_interval
-	flash_weak_pain()
+
+	// Only projectile impacts share this fade. Ordinary pain and other HUD layers keep their own lifetimes.
+	var/atom/movable/screen/fullscreen/flash = overlay_fullscreen("projectile_pain", /atom/movable/screen/fullscreen/pain, 1)
+	animate(flash)
+	flash.alpha = initial(flash.alpha)
+	animate(flash, alpha = 0, time = 1 SECONDS)
+	addtimer(CALLBACK(src, PROC_REF(clear_fullscreen), "projectile_pain", FALSE), 1 SECONDS, TIMER_CLIENT_TIME|TIMER_UNIQUE|TIMER_OVERRIDE)
 
 /mob/living/carbon/proc/projectile_splatter(splatter_dir)
 	if(world.time < next_projectile_splatter)
