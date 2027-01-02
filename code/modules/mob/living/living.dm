@@ -393,6 +393,13 @@
 		if(!(living_mob.status_flags & CANPUSH))
 			now_pushing = FALSE
 			return
+		//RUCM START
+		if(move_intentionally && a_intent == INTENT_HARM && isxeno(src))
+			var/mob/living/carbon/xenomorph/attacker = src
+			if(attacker.try_bump_attack(living_mob))
+				now_pushing = FALSE
+				return
+		//RUCM END
 
 	if(!living_mob.buckled && !living_mob.anchored)
 		var/mob_swap
